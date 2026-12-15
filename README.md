@@ -12,6 +12,8 @@ This course simulator follows a laparoscopic cholecystectomy through early recov
 
 ## Open the pre-made replay
 
+If you want to immediately see what the results are like without spinning up a python server, just do this:
+
 - Open the [offline replay](results/replay.html) at results/replay.html for the default patient. 
 
 Use **Play**, the slider, **Next milestone**, or a phase button to inspect the case. Expand **Supporting graphs** for infusion rate, respiratory rate, peak airway pressure, abdominal pressure, inspired oxygen, heater setting, or twitch count.
@@ -22,13 +24,8 @@ Use **Play**, the slider, **Next milestone**, or a phase button to inspect the c
 
 ## Project generation, files and regeneration
 
-- [Static plots](results/plots.svg)
-- [Variables and units](results/variables.md)
-- [Executable decision table and sources](results/decision_table.md)
-- [Case transcript](results/transcript.md), [actions CSV](results/actions.csv), and [trace CSV](results/trace.csv)
-- [Project log](PROJECT_LOG.md)
 
-- TO BUILD THE PROJECT: Use Python 3.10 or later with NumPy. The exported HTML and SVG require only a browser.
+ TO BUILD THE PROJECT: Use Python 3.10 or later with NumPy. The exported HTML and SVG require only a browser.
 
 ```sh
 python3 -m venv .venv
@@ -47,6 +44,14 @@ python3 simulate.py --core --out core-results
 ```
 
 `scenario.py` defines the supported profiles and timing. `simulate.py` integrates the case. `decisions.py` supplies executable rules, and `evidence.py` links their clinical sources.
+
+Results are generated as the following data:
+
+- [Static plots](results/plots.svg)
+- [Variables and units](results/variables.md)
+- [Executable decision table and sources](results/decision_table.md)
+- [Case transcript](results/transcript.md), [actions CSV](results/actions.csv), and [trace CSV](results/trace.csv)
+- [Project log](PROJECT_LOG.md)
 
 
 ## Default timing
