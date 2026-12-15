@@ -10,14 +10,43 @@ Glaury Lumbayi - 300444765
 
 This course simulator follows a laparoscopic cholecystectomy through early recovery. Eight charts show the patient's readings and the modeled anesthesia actions on a shared clock.
 
-## Open the replay
+## Open the pre-made replay
 
-- Open the [offline replay](results/replay.html) for the default patient. 
+- Open the [offline replay](results/replay.html) at results/replay.html for the default patient. 
 
 Use **Play**, the slider, **Next milestone**, or a phase button to inspect the case. Expand **Supporting graphs** for infusion rate, respiratory rate, peak airway pressure, abdominal pressure, inspired oxygen, heater setting, or twitch count.
 
 
-- To change the patient from the browser, run `python3 serve.py` from this folder with the NumPy environment active. Open the local URL printed in the terminal, expand **Pre-op patient profile**, and choose **Run new patient case** after editing. The new case starts at 00:00 and its plot and CSV links follow the selected patient. The service binds to this computer only, holds recent cases in memory, and stops with Ctrl-C.
+- To change the patient from the browser, run `python3 serve.py` from this folder with the NumPy environment active as described immediately below. Open the local URL printed in the terminal, expand **Pre-op patient profile**, and choose **Run new patient case** after editing. The new case starts at 00:00 and its plot and CSV links follow the selected patient. The service binds to this computer only, holds recent cases in memory, and stops with Ctrl-C.
+
+
+## Project generation, files and regeneration
+
+- [Static plots](results/plots.svg)
+- [Variables and units](results/variables.md)
+- [Executable decision table and sources](results/decision_table.md)
+- [Case transcript](results/transcript.md), [actions CSV](results/actions.csv), and [trace CSV](results/trace.csv)
+- [Project log](PROJECT_LOG.md)
+
+- TO BUILD THE PROJECT: Use Python 3.10 or later with NumPy. The exported HTML and SVG require only a browser.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 serve.py
+```
+
+To regenerate files instead of starting the editor, run `python3 simulate.py` for the default case. A custom case can go to a separate directory.
+
+```sh
+python3 simulate.py --age 68 --height 180 --weight 85 --sex male --baseline-map 98 --baseline-hr 68 --family-hf --out custom-results
+python3 simulate.py --fasting-hours 6 --out postponed-results
+python3 simulate.py --urgency urgent --fasting-hours 6 --reflux --out urgent-results
+python3 simulate.py --core --out core-results
+```
+
+`scenario.py` defines the supported profiles and timing. `simulate.py` integrates the case. `decisions.py` supplies executable rules, and `evidence.py` links their clinical sources.
 
 
 ## Default timing
@@ -54,33 +83,6 @@ An elective profile is flagged and postponed if fasting is under 8 h, reflux is 
 
 Urgent profiles proceed in the teaching model. If flagged, the decision log records a pre-op airway and suction review. The decision table also describes the emergency response to witnessed aspiration during ventilation. The urgent case uses the same case dynamics. Clinical decisions weigh urgency against individual aspiration risk. [CAS guideline](https://www.cas.ca/CASAssets/Documents/Practice-Resources/Guidelines/CAS_Guidelines_Anesthesia_2026.pdf) · [Swiss aspiration consensus](https://link.springer.com/article/10.1186/s12871-026-03835-7)
 
-## Files and regeneration
-
-- [Static plots](results/plots.svg)
-- [Variables and units](results/variables.md)
-- [Executable decision table and sources](results/decision_table.md)
-- [Case transcript](results/transcript.md), [actions CSV](results/actions.csv), and [trace CSV](results/trace.csv)
-- [Project log](PROJECT_LOG.md)
-
-Use Python 3.10 or later with NumPy. The exported HTML and SVG require only a browser.
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 serve.py
-```
-
-To regenerate files instead of starting the editor, run `python3 simulate.py` for the default case. A custom case can go to a separate directory.
-
-```sh
-python3 simulate.py --age 68 --height 180 --weight 85 --sex male --baseline-map 98 --baseline-hr 68 --family-hf --out custom-results
-python3 simulate.py --fasting-hours 6 --out postponed-results
-python3 simulate.py --urgency urgent --fasting-hours 6 --reflux --out urgent-results
-python3 simulate.py --core --out core-results
-```
-
-`scenario.py` defines the supported profiles and timing. `simulate.py` integrates the case. `decisions.py` supplies executable rules, and `evidence.py` links their clinical sources.
 
 ## Model scope
 
