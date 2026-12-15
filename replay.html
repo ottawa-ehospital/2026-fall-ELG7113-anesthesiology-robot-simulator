@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laparoscopic cholecystectomy · Case replay</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #142639;
+  --muted: #4c6177;
+  --paper: #fff;
+  --line: #d9e2ec;
+  --wash: #f2f5f8;
+  --blue: #1f54b2;
+  --focus: #0e6bde;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wash); color: var(--ink); }
+a { color: var(--blue); }
+button, select, input { font: inherit; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+main, .masthead-inner { max-width: 1280px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+.masthead { background: #11283e; color: #fff; }
+.masthead-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 27px; padding-bottom: 27px; }
+.kicker { color: #bfd6f1; font-size: .82rem; font-weight: 650; }
+h1 { margin: 6px 0 7px; font-size: clamp(1.75rem, 3.1vw, 2.65rem); line-height: 1.1; letter-spacing: -.038em; }
+.masthead p { color: #dae9f6; margin: 0; font-size: .9rem; line-height: 1.5; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 19px; font-size: .86rem; padding-bottom: 3px; }
+.links a { color: #e5effa; white-space: nowrap; text-underline-offset: 4px; }
+.profile { background: white; border: 1px solid var(--line); border-radius: 11px; margin-top: 18px; padding: 13px 16px; }
+.profile summary { cursor: pointer; font-weight: 700; }
+.profile p { font-size: .84rem; line-height: 1.45; margin: 8px 0 0; color: var(--muted); }
+.profile-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 11px; margin: 14px 0 8px; }
+.profile-fields label { font-size: .8rem; font-weight: 650; display: grid; gap: 4px; }
+.profile-fields input, .profile-fields select { min-width: 0; width: 100%; padding: 6px 7px; }
+.profile-fields input { border: 1px solid #c8d5e2; border-radius: 6px; }
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 16px; font-size: .83rem; margin-top: 12px; }
+.profile-actions button { color: white; background: var(--blue); border-color: var(--blue); }
+#family-note { background: #edf4fb; padding: 7px 9px; border-radius: 5px; }
+.controls { background: var(--paper); margin: 20px 0; padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.controls-top, .controls-buttons, .view-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.controls-top { justify-content: space-between; gap: 12px; }
+.clock { display: flex; align-items: center; gap: 12px; }
+#time { font-size: 1.68rem; font-weight: 740; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+#phase { color: #274b76; background: #eaf2fc; border-radius: 4px; padding: 4px 8px; font-size: .82rem; font-weight: 640; }
+button, select { border: 1px solid #c8d5e2; color: var(--ink); padding: 7px 10px; border-radius: 6px; background: white; }
+button:hover, select:hover { background: #edf4fb; }
+#play { color: #fff; background: var(--blue); border-color: var(--blue); min-width: 84px; font-weight: 670; }
+#play:hover { background: #164692; }
+#speed { margin-left: 1px; }
+#seek { width: 100%; margin: 13px 0 0; accent-color: var(--blue); }
+.time-ends { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.phase-nav { display: flex; gap: 5px; flex-wrap: wrap; margin: 9px 0; }
+.phase-nav button { border-color: transparent; background: #eef3f8; padding: 4px 7px; font-size: .74rem; }
+.phase-nav button[aria-current="step"] { background: #dceafe; color: #173f7b; }
+.view-options { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 13px; font-size: .83rem; }
+.view-options label { display: flex; align-items: center; gap: 5px; }
+.view-options input { accent-color: var(--blue); }
+.view-options select { padding: 4px 7px; }
+#grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.card { padding: 16px 16px 12px; background: #fff; border: 1px solid var(--line); border-radius: 11px; min-width: 0; }
+.card[hidden] { display: none; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card h2 { font-size: 1.11rem; margin: 0 0 3px; letter-spacing: -.02em; }
+.signal { color: var(--muted); font-size: .82rem; margin: 0; }
+.reading { white-space: nowrap; font-size: 1.38rem; font-weight: 720; font-variant-numeric: tabular-nums; line-height: 1; }
+.reading .unit { font-size: .72rem; margin-left: 3px; color: var(--muted); }
+.graph { width: 100%; display: block; margin: 7px 0 1px; }
+.graph text { fill: var(--muted); font-family: inherit; font-size: 9px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 13px; color: var(--muted); font-size: .73rem; margin: 4px 0; }
+.swatch { display: inline-block; width: 14px; border-top: 2px solid; margin-right: 4px; vertical-align: middle; }
+.facts { min-height: 25px; display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: .79rem; align-items: center; }
+.facts strong { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 650; }
+.action { margin: 7px 0 8px; padding: 9px 10px; border-left: 3px solid #cbd8e5; background: #f3f6f9; min-height: 66px; }
+.action.now { border-left-color: var(--blue); background: #eaf2fc; }
+.action-meta { font-size: .75rem; color: var(--muted); margin: 0 0 4px; font-weight: 650; }
+.action-text, .followup { margin: 0; font-size: .86rem; line-height: 1.39; }
+.followup { margin-top: 4px; font-size: .76rem; color: var(--muted); }
+.action-links { margin-top: 4px; }
+.action-links a { margin-right: 8px; font-size: .74rem; text-underline-offset: 3px; }
+details.signals > summary { color: var(--muted); cursor: pointer; font-size: .78rem; padding: 4px 1px 0; }
+.section { padding: 14px 16px; margin: 18px 0; background: white; border: 1px solid var(--line); border-radius: 11px; }
+.section > summary { cursor: pointer; font-weight: 700; }
+.section h3 { margin-bottom: 4px; font-size: .96rem; }
+.section p { font-size: .86rem; line-height: 1.55; margin: 5px 0 9px; }
+#event-list { display: grid; gap: 6px; padding: 0; list-style: none; }
+#event-list button { text-align: left; width: 100%; font-size: .83rem; line-height: 1.35; }
+#event-list button strong { color: #214577; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .82rem; line-height: 1.4; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #f1f5fa; white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+.rules th[scope="row"] { white-space: normal; min-width: 10rem; border-left: 4px solid var(--group-color); }
+.rules .rule-group th { border-left: 4px solid var(--group-color); background: #eaf0f7; white-space: normal; }
+.rule-group span { display: block; margin-top: 3px; color: var(--muted); font-weight: 500; }
+.glossary { margin: 24px 0 10px; }
+.glossary dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; font-size: .84rem; }
+.glossary dt { font-weight: 650; }
+.glossary dd { margin: 0; }
+.sources { margin: 24px 0 10px; }
+.sources h3 { scroll-margin-top: 12px; }
+footer { font-size: .79rem; color: var(--muted); line-height: 1.45; padding: 0 0 20px; }
+@media (max-width: 760px) {
+  #grid { grid-template-columns: minmax(0, 1fr); }
+  main, .masthead-inner { padding-left: 12px; padding-right: 12px; }
+  .masthead-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .controls { padding: 12px; }
+  .card { padding: 12px 12px 9px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="kicker">AnesthesiologySim · Course simulation</div>
+      <h1>Laparoscopic cholecystectomy</h1>
+      <p id="patient"></p>
+      <p id="case-timing"></p>
+    </div>
+    <nav class="links" aria-label="Case files">
+      <a href="#evidence" id="evidence-link">Decision table</a>
+      <a href="plots.svg">Static plots</a>
+      <a href="actions.csv">Action CSV</a>
+      <a href="transcript.md">Case transcript</a>
+      <a href="variables.md">Variable units</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <details class="profile" id="preop">
+    <summary>Pre-op patient profile</summary>
+    <p id="profile-summary"></p>
+    <form action="/patients" method="post" id="profile-form" hidden>
+      <div class="profile-fields" id="profile-fields">
+        <label>Sex used by the PK model
+          <select name="sex"><option value="female">Female</option><option value="male">Male</option></select>
+        </label>
+        <label>Surgical urgency
+          <select name="urgency"><option value="elective">Elective</option><option value="urgent">Urgent</option></select>
+        </label>
+      </div>
+      <div class="profile-actions">
+        <label><input name="reflux" type="checkbox" value="yes"> Reflux reported</label>
+        <label><input name="aspiration_risk" type="checkbox" value="yes"> Aspiration risk reported</label>
+        <label><input name="family_hf" type="checkbox" value="yes"> Family history of heart failure reported</label>
+        <button type="submit">Run new patient case</button>
+        <span id="profile-status" role="status"></span>
+      </div>
+      <p>The new case starts at 00:00. Age, height, weight and sex feed the propofol model. Resting MAP and heart rate feed circulation.</p>
+    </form>
+    <p id="offline-profile" hidden>This exported replay has a fixed profile. To edit the inputs, launch <code>python3 serve.py</code> from the project folder and open the local URL it prints.</p>
+    <p id="family-note" hidden>Family history is recorded for pre-op review. The model uses the selected baseline readings and PK settings. <a href="#source-ESC-CM" id="family-source">Cardiomyopathy guideline</a></p>
+  </details>
+  <section id="case-status" class="section" aria-label="Case review" hidden>
+    <strong id="case-status-title"></strong>
+    <p id="case-status-detail"></p>
+  </section>
+  <section class="controls" id="playback" aria-label="Playback controls">
+    <div class="controls-top">
+      <div class="clock"><output id="time" for="seek">00:00</output><span id="phase">Pre-op</span></div>
+      <div class="controls-buttons">
+        <button id="play" type="button">Play</button>
+        <button id="next" type="button">Next milestone</button>
+        <label for="speed">Speed</label>
+        <select id="speed"><option value="10">10×</option><option value="30" selected>30×</option><option value="60">60×</option><option value="120">120×</option></select>
+      </div>
+    </div>
+    <input type="range" min="0" max="0" step="10" value="0" id="seek" aria-label="Case time">
+    <div class="time-ends"><span>00:00</span><span id="end"></span></div>
+    <nav class="phase-nav" id="phase-nav" aria-label="Jump to a phase"></nav>
+    <div class="view-options">
+      <label><input id="full" type="checkbox"> Show full case</label>
+      <label><input id="references" type="checkbox" checked> Show comparison traces</label>
+      <label for="filter">Loop</label>
+      <select id="filter"><option value="">All loops</option></select>
+    </div>
+  </section>
+  <div id="grid"></div>
+  <details class="section" id="history">
+    <summary>Recent actions</summary>
+    <p>Choose an action to move the replay clock to its timestamp.</p>
+    <ul id="event-list"></ul>
+  </details>
+  <details class="section" id="evidence">
+    <summary>Decision table and clinical sources</summary>
+    <p>Rules are grouped by the panel that shows the main response.</p>
+    <div class="table-scroll">
+      <table class="rules" id="decision-rules"><thead><tr><th scope="col">Rule</th><th scope="col">Action</th><th scope="col">Reassess</th><th scope="col">When</th><th scope="col">Evidence and model choices</th></tr></thead></table>
+    </div>
+    <section class="glossary" aria-labelledby="glossary-heading">
+      <h2 id="glossary-heading">Acronyms and abbreviations</h2>
+      <dl id="acronyms"></dl>
+    </section>
+    <div class="sources" id="sources"></div>
+  </details>
+  <footer>Readings are sampled before each decision. Displayed actuator settings apply immediately after the sample. A later reading can reflect intervening actions. Each dashed comparison for ventilation or blood pressure comes from a separate simulation with that intervention withheld. Educational use only.</footer>
+</main>
+<script id="case-data" type="application/json">/* CASE_DATA */</script>
+<script>
+"use strict";
+const data = JSON.parse(document.querySelector("#case-data").textContent);
+const {frames, events, panels, rules, sources, dt, timing, profile} = data;
+const end = frames.at(-1)?.t ?? 0;
+const el = id => document.getElementById(id);
+const cards = new Map();
+const phases = frames.filter((frame, index) => !index || frames[index - 1].stage !== frame.stage);
+const milestones = events.filter(event => event.rule !== "BIS-MPC");
+let now = 0;
+let elapsed = 0;
+let running = false;
+let lastFrame = null;
+let requested = null;
+
+function clock(seconds) {
+  const pad = value => String(value).padStart(2, "0");
+  return `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function format(value, unit, digits) {
+  if (value == null) return "—";
+  if (digits === "heater") return ["Off", "Maintenance", "High"][value];
+  const gap = unit && !unit.startsWith("/") && unit !== "%" ? " " : "";
+  return `${value.toFixed(digits)}${gap}${unit}`;
+}
+
+function sourceLink(key) {
+  const link = element("a", data.source_labels[key]);
+  link.href = "#source-" + key;
+  link.title = sources[key][0];
+  link.addEventListener("click", () => { el("evidence").open = true; });
+  return link;
+}
+
+function populateEvidence() {
+  for (const [loop, panel] of Object.entries(panels)) {
+    const group = element("tbody");
+    group.style.setProperty("--group-color", panel.main.lines[0].color);
+    const section = element("tr", null, "rule-group");
+    const header = element("th", panel.name);
+    header.scope = "rowgroup";
+    header.colSpan = 5;
+    header.append(element("span", panel.rule_outputs));
+    section.append(header);
+    group.append(section);
+    for (const rule of Object.values(rules).filter(rule => rule.loop === loop)) {
+      const row = element("tr");
+      const ruleCell = element("th", rule.label);
+      ruleCell.scope = "row";
+      row.append(ruleCell, element("td", rule.action), element("td", rule.reassess),
+                 element("td", rule.trigger));
+      const evidence = element("td", rule.basis + " ");
+      rule.sources.forEach((source, index) => {
+        if (index) evidence.append(" · ");
+        evidence.append(sourceLink(source));
+      });
+      row.append(evidence);
+      group.append(row);
+    }
+    el("decision-rules").append(group);
+  }
+  for (const [term, definition] of Object.entries(data.acronyms)) {
+    el("acronyms").append(element("dt", term), element("dd", definition));
+  }
+  el("sources").append(element("h2", "Sources"));
+  for (const [key, [title, url, note]] of Object.entries(sources)) {
+    const heading = element("h3", title);
+    heading.id = "source-" + key;
+    const link = element("a", "Read source");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const paragraph = element("p", note + " ");
+    paragraph.append(link);
+    el("sources").append(heading, paragraph);
+  }
+}
+
+function svgElement(tag, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function trajectory(field, step, x, y, limit) {
+  let previous = null;
+  const path = [];
+  for (let i = 0; i <= limit; i++) {
+    const frame = frames[i];
+    const value = frame[field];
+    if (value != null) {
+      const xpos = x(frame.t).toFixed(2);
+      const ypos = y(value).toFixed(2);
+      path.push(previous == null ? `M${xpos},${ypos}` :
+                step ? `H${xpos}V${ypos}` : `L${xpos},${ypos}`);
+    }
+    previous = value;
+  }
+  return path.join(" ");
+}
+
+function createGraph(config, loop, label, main) {
+  const wrapper = element("div");
+  const top = 12, bottom = main ? 112 : 72, left = 39, right = 432;
+  const x = time => left + time * (right - left) / end;
+  const y = value => bottom - (value - config.low) * (bottom - top) / (config.high - config.low);
+  const size = bottom + 23;
+  const svg = svgElement("svg", {viewBox: `0 0 440 ${size}`, class: "graph", role: "img", "aria-label": label});
+  const legend = element("div", null, "legend");
+  wrapper.append(svg, legend);
+  svg.append(svgElement("rect", {x: x(timing.insufflation), y: top, width: x(timing.gas_release) - x(timing.insufflation), height: bottom - top, fill: "#edf4fc"}));
+  for (let i = 0; i < 5; i++) {
+    const value = config.low + (config.high - config.low) * i / 4;
+    const py = y(value);
+    const decimals = config.unit === "°C" || config.unit === "ratio" || config.unit === "fraction" ? 2 : 1;
+    svg.append(svgElement("line", {x1: left, x2: right, y1: py, y2: py, stroke: "#e0e7ef"}));
+    svg.append(svgElement("text", {x: left - 5, y: py + 3, "text-anchor": "end"}, Number(value.toFixed(decimals))));
+  }
+  for (let t = 0; t <= end; t += 1200) {
+    svg.append(svgElement("text", {x: x(t), y: bottom + 19, "text-anchor": t === end ? "end" : "middle"}, t / 60 + "m"));
+  }
+  if (config.band) {
+    const [low, high, name] = config.band;
+    if (low === high) {
+      svg.append(svgElement("line", {x1: left, x2: right, y1: y(low), y2: y(low), stroke: "#8494a4", "stroke-dasharray": "2 3"}));
+    } else {
+      const from = loop === "hypnosis" ? x(timing.incision) : left;
+      const to = loop === "hypnosis" ? x(timing.closure_end) : right;
+      svg.append(svgElement("rect", {x: from, y: y(high), width: to - from, height: y(low) - y(high), fill: "#dcefe8", opacity: .74}));
+    }
+    svg.append(svgElement("text", {x: right - 3, y: y(high) - 3, "text-anchor": "end"}, name));
+  }
+  const traces = config.lines.map(line => {
+    const attrs = {fill: "none", stroke: line.color, "stroke-width": 1.9, "stroke-linejoin": "round"};
+    if (line.dash) attrs["stroke-dasharray"] = "4 3";
+    const path = svgElement("path", attrs);
+    const point = svgElement("circle", {r: 2.8, fill: line.color, stroke: "#fff", "stroke-width": 0.8});
+    const key = element("span");
+    const swatch = element("span", null, "swatch");
+    swatch.style.borderTopColor = line.color;
+    if (line.dash) swatch.style.borderTopStyle = "dashed";
+    key.append(swatch, `${line.name} (${config.unit})`);
+    svg.append(path, point);
+    legend.append(key);
+    return {line, path, point, key, complete: trajectory(line.field, line.step, x, y, frames.length - 1)};
+  });
+  const markers = main ? milestones.filter(event => event.loop === loop).map(event => {
+    const marker = svgElement("circle", {cx: x(event.t), cy: bottom + 4, r: 2.4, fill: config.lines[0].color});
+    marker.append(svgElement("title", {}, clock(event.t) + " · " + event.action));
+    svg.append(marker);
+    return {t: event.t, marker};
+  }) : [];
+  const cursor = svgElement("line", {y1: top, y2: bottom, stroke: "#64758a", "stroke-width": 1});
+  svg.append(cursor);
+  return {wrapper, update(frame, index, full, compare) {
+    cursor.setAttribute("x1", x(frame.t));
+    cursor.setAttribute("x2", x(frame.t));
+    for (const {line, path, point, key, complete} of traces) {
+      const visible = compare || !line.field.startsWith("ref_");
+      const value = frame[line.field];
+      path.style.display = key.style.display = visible ? "" : "none";
+      path.setAttribute("d", full ? complete : trajectory(line.field, line.step, x, y, index));
+      point.style.display = visible && value != null ? "" : "none";
+      if (value != null) {
+        point.setAttribute("cx", x(frame.t));
+        point.setAttribute("cy", y(value));
+      }
+    }
+    for (const {t, marker} of markers) marker.style.display = full || t <= frame.t ? "" : "none";
+  }};
+}
+
+function buildCards() {
+  for (const [id, panel] of Object.entries(panels)) {
+    const option = element("option", panel.name);
+    option.value = id;
+    el("filter").append(option);
+    const card = element("section", null, "card");
+    card.dataset.loop = id;
+    const heading = element("div", null, "card-header");
+    const labels = element("div");
+    labels.append(element("h2", panel.name), element("p", panel.signal, "signal"));
+    const reading = element("div", null, "reading");
+    heading.append(labels, reading);
+    const plot = createGraph(panel.main, id, panel.signal, true);
+    const facts = element("div", null, "facts");
+    const action = element("div", null, "action");
+    const auxiliary = panel.aux.map(chart => createGraph(chart, id, chart.lines[0].name + " (" + chart.unit + ")", false));
+    card.append(heading, plot.wrapper, facts, action);
+    let signals;
+    if (auxiliary.length) {
+      signals = element("details", null, "signals");
+      signals.append(element("summary", "Supporting graphs"), ...auxiliary.map(graph => graph.wrapper));
+      signals.addEventListener("toggle", render);
+      card.append(signals);
+    }
+    el("grid").append(card);
+    cards.set(id, {card, reading, plot, facts, action, auxiliary, signals,
+                   events: events.filter(event => event.loop === id)});
+  }
+}
+
+function showAction(node, event, frame) {
+  node.replaceChildren();
+  node.classList.toggle("now", event?.t === frame.t);
+  if (!event) {
+    node.title = "";
+    node.append(element("p", "No action recorded yet.", "action-meta"));
+    return;
+  }
+  const prefix = event.t === frame.t ? "Action at " : "Last action at ";
+  node.append(element("p", prefix + clock(event.t), "action-meta"),
+              element("p", event.action, "action-text"));
+  if (event.rule !== "BIS-MPC" && event.observed !== "Scheduled case event") {
+    node.append(element("p", "At decision · " + event.observed, "followup"));
+  }
+  if (event.followup && event.followup_t <= frame.t) {
+    node.append(element("p", "Later sample " + clock(event.followup_t) + " · " + event.followup, "followup"));
+  }
+  const links = element("div", null, "action-links");
+  links.append(element("span", rules[event.rule].label + " · ", "action-meta"), ...event.sources.map(sourceLink));
+  node.append(links);
+  node.title = "Observed: " + event.observed + " | Reassess: " + event.reassess;
+}
+
+function render() {
+  if (data.postponed) return;
+  const index = Math.min(frames.length - 1, Math.floor(now / dt));
+  const frame = frames[index];
+  el("seek").value = frame.t;
+  el("seek").setAttribute("aria-valuetext", clock(frame.t) + " · " + frame.stage);
+  el("time").textContent = clock(frame.t);
+  el("phase").textContent = frame.stage;
+  el("next").disabled = !milestones.some(event => event.t > frame.t);
+  el("phase-nav").querySelectorAll("button").forEach(button => {
+    if (button.textContent === frame.stage) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+  const full = el("full").checked;
+  const compare = el("references").checked;
+  const filter = el("filter").value;
+  for (const [id, item] of cards) {
+    item.card.hidden = Boolean(filter && filter !== id);
+    if (item.card.hidden) continue;
+    const panel = panels[id];
+    const value = frame[panel.main.lines[0].field];
+    const unit = panel.main.unit === "ratio" ? "" : panel.main.unit === "score /10" ? "/10" : panel.main.unit;
+    item.reading.replaceChildren(
+      document.createTextNode(format(value, "", panel.digits)),
+      element("span", value == null ? "" : unit, "unit")
+    );
+    item.reading.style.color = panel.main.lines[0].color;
+    item.plot.update(frame, index, full, compare);
+    item.facts.replaceChildren();
+    for (const [field, label, factUnit, digits] of panel.facts) {
+      if (frame[field] == null) continue;
+      const fact = element("span", label + " ");
+      fact.append(element("strong", format(frame[field], factUnit, digits)));
+      item.facts.append(fact);
+    }
+    if (id === "pressure") item.facts.append(element("span", "Cuff " + clock(frame.cuff_at)));
+    if (item.signals?.open) item.auxiliary.forEach(graph => graph.update(frame, index, full, compare));
+    showAction(item.action, item.events.findLast(event => event.t <= frame.t), frame);
+  }
+  if (el("history").open) {
+    const recent = events.filter(event => event.t <= frame.t && (!filter || event.loop === filter)).slice(-10).reverse();
+    el("event-list").replaceChildren(...recent.map(event => {
+      const li = element("li");
+      const button = element("button");
+      button.type = "button";
+      button.append(element("strong", `${clock(event.t)} · ${panels[event.loop].name} `), " " + event.action);
+      button.addEventListener("click", () => jump(event.t));
+      li.append(button);
+      return li;
+    }));
+  }
+}
+
+function pause() {
+  running = false;
+  lastFrame = null;
+  if (requested != null) cancelAnimationFrame(requested);
+  requested = null;
+  el("play").textContent = now >= end ? "Replay" : "Play";
+}
+
+function jump(seconds) {
+  pause();
+  now = elapsed = Math.max(0, Math.min(end, seconds));
+  el("play").textContent = now >= end ? "Replay" : "Play";
+  render();
+}
+
+function tick(stamp) {
+  if (!running) return;
+  if (lastFrame != null) elapsed = Math.min(end, elapsed + (stamp - lastFrame) / 1000 * Number(el("speed").value));
+  lastFrame = stamp;
+  const advanced = Math.floor(elapsed / dt) * dt;
+  if (advanced !== now) {
+    now = advanced;
+    render();
+  }
+  if (now >= end) pause();
+  else requested = requestAnimationFrame(tick);
+}
+
+function setUpProfile() {
+  el("patient").textContent = profile.urgency[0].toUpperCase() + profile.urgency.slice(1) + " case · " + data.profile_label;
+  if (data.aspiration_flags.length) {
+    el("case-status").hidden = false;
+    el("case-status-title").textContent = data.postponed ? "Surgery postponed for aspiration risk" :
+      "Urgent case proceeds with aspiration precautions review";
+    el("case-status-detail").textContent = data.aspiration_flags.join(" · ") +
+      (data.postponed ? ". No simulation was run and no actions were taken." : ".");
+  }
+  if (data.postponed) {
+    el("playback").hidden = true;
+    el("history").hidden = true;
+    el("preop").open = true;
+  }
+  const induction = `Induction ${clock(timing.induction)}–${clock(timing.airway)}`;
+  const surgery = `Surgery ${clock(timing.incision)}–${clock(timing.closure_end)}`;
+  const recovery = timing.recovery_start == null ? "Recovery outside this run" :
+    `Recovery ${clock(timing.recovery_start)}–${clock(timing.end)}`;
+  const emergence = timing.recovery_start == null ? `Emergence starts ${clock(timing.closure_end)}` :
+    `Emergence ${clock(timing.closure_end)}–${clock(timing.recovery_start)}`;
+  el("case-timing").textContent = data.postponed ? "Pre-op review" : [induction, surgery, emergence, recovery].join(" · ");
+  el("profile-summary").textContent =
+    `Fasting ${profile.fasting_hours} h · Resting MAP ${profile.baseline_map} mmHg · Resting heart rate ${profile.baseline_hr} beats/min`;
+  const form = el("profile-form");
+  form.hidden = !data.editable;
+  el("offline-profile").hidden = data.editable;
+  el("family-note").hidden = !profile.family_hf;
+  el("family-source").addEventListener("click", () => { el("evidence").open = true; });
+  form.elements.namedItem("sex").value = profile.sex;
+  form.elements.namedItem("urgency").value = profile.urgency;
+  for (const name of ["reflux", "aspiration_risk", "family_hf"]) form.elements.namedItem(name).checked = profile[name];
+  for (const [key, [name, unit, low, high]] of Object.entries(data.ranges)) {
+    const label = element("label", `${name} (${unit})`);
+    const input = element("input");
+    Object.assign(input, {type: "number", name: key, value: profile[key], min: low, max: high,
+                          step: "any", required: true});
+    label.append(input);
+    el("profile-fields").append(label);
+  }
+  form.addEventListener("submit", () => {
+    pause();
+    form.querySelector("button").disabled = true;
+    el("profile-status").textContent = "Simulating the new profile…";
+  });
+  // Restore a usable form when a browser restores this page from its history cache.
+  window.addEventListener("pageshow", () => {
+    form.querySelector("button").disabled = false;
+    el("profile-status").textContent = "";
+  });
+}
+
+setUpProfile();
+
+if (!data.postponed) buildCards();
+populateEvidence();
+el("seek").max = end;
+el("end").textContent = clock(end);
+for (const phase of phases) {
+  const button = element("button", phase.stage);
+  button.type = "button";
+  button.title = clock(phase.t);
+  button.addEventListener("click", () => jump(phase.t));
+  el("phase-nav").append(button);
+}
+el("seek").addEventListener("input", event => jump(Number(event.target.value)));
+el("next").addEventListener("click", () => jump(milestones.find(event => event.t > now)?.t ?? end));
+el("play").addEventListener("click", () => {
+  if (running) return pause();
+  if (now >= end) jump(0);
+  running = true;
+  el("play").textContent = "Pause";
+  requested = requestAnimationFrame(tick);
+});
+for (const id of ["full", "references", "filter"]) el(id).addEventListener("change", render);
+el("history").addEventListener("toggle", render);
+el("evidence-link").addEventListener("click", () => { el("evidence").open = true; });
+render();
+</script>
+</body>
+</html>
